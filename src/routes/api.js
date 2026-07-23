@@ -123,11 +123,21 @@ async function handleUrl(citation, apiKey, result) {
     return result;
   }
 
+  const claimText = citation.claim || '';
+  const strippedClaim = claimText.replace(citation.value, '').replace(/[^\w]/g, '').trim();
+  const hasMeaningfulClaim = strippedClaim.length > 15;
+
+  if (!hasMeaningfulClaim) {
+    result.status = 'unverifiable';
+    result.details = 'URL is accessible but no factual claim to verify against';
+    return result;
+  }
+
   const content = await fetchContent(citation.value);
-  if (content?.html && citation.claim) {
+  if (content?.html) {
     const pageText = extractTextFromHtml(content.html);
     if (pageText.length > 50) {
-      const v = await verifyClaimWithAI(citation.claim, pageText, apiKey);
+      const v = await verifyClaimWithAI(claimText, pageText, apiKey);
       result.contentCheck = v;
       result.status = verdictToStatus(v.verdict);
       result.details = v.explanation;
@@ -135,8 +145,8 @@ async function handleUrl(citation, apiKey, result) {
     }
   }
 
-  result.status = 'verified';
-  result.details = 'URL exists and is accessible';
+  result.status = 'unverifiable';
+  result.details = 'URL is accessible but content could not be analyzed';
   return result;
 }
 
