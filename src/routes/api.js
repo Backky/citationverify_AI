@@ -168,8 +168,8 @@ async function handleDoi(citation, apiKey, result) {
     return result;
   }
 
-  result.status = 'verified';
-  result.details = `Verified: "${info.title}" by ${info.authors} (${info.year})`;
+  result.status = 'unverifiable';
+  result.details = `Paper exists: "${info.title}" by ${info.authors} (${info.year}) — but claim could not be checked against content`;
   return result;
 }
 
@@ -191,8 +191,8 @@ async function handleAcademic(citation, apiKey, result) {
     return result;
   }
 
-  result.status = 'verified';
-  result.details = `Found: "${info.title}" by ${info.authors} (${info.year})`;
+  result.status = 'unverifiable';
+  result.details = `Paper exists: "${info.title}" by ${info.authors} (${info.year}) — but claim could not be checked against content`;
   return result;
 }
 
@@ -226,10 +226,10 @@ async function handleNumbered(citation, apiKey, result) {
 function verdictToStatus(verdict) {
   switch (verdict) {
     case 'SUPPORTED':
-    case 'LIKELY_RELATED':
       return 'verified';
     case 'CONTRADICTED':
       return 'misrepresented';
+    case 'LIKELY_RELATED':
     case 'NOT_FOUND':
     case 'LOW_OVERLAP':
     case 'UNRELATED':
