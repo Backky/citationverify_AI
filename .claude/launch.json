@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "citation-verifier",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--watch", "E:/A Project/citation-verifier/server.js"],
+      "port": 3000
+    }
+  ]
+}

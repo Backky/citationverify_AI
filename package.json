@@ -1,0 +1,18 @@
+{
+  "name": "citation-verifier",
+  "version": "1.0.0",
+  "description": "Citation & Hallucination Verifier — checks if AI-generated citations actually exist and say what's claimed",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.7.9",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
